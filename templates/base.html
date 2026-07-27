@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lavado de Carros</title>
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand-mark">LC</span>
+            <div>
+                <p class="brand-title">Lavado de Carros</p>
+                <p class="brand-subtitle">Panel de gestión moderno</p>
+            </div>
+        </div>
+        <nav class="nav-links">
+            <a href="/">Dashboard</a>
+            <a href="/clientes/">Clientes</a>
+            <a href="/empleados/">Empleados</a>
+            <a href="/servicios/">Servicios</a>
+            <a href="/facturas/">Facturas</a>
+            <a href="/suministros/">Suministros</a>
+            <a href="/usuarios/">Usuarios</a>
+            <a href="/cargos/">Cargos</a>
+        </nav>
+    </header>
+
+    <main class="page-shell">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <section class="alerts">
+                    {% for category, text in messages %}
+                        <div class="alert alert-{{ category }}">{{ text }}</div>
+                    {% endfor %}
+                </section>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 Lavado de Carros · Gestión web profesional</p>
+    </footer>
+</body>
+</html>

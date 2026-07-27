@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-header">
+    <div>
+        <p class="eyebrow">{{ config.title }}</p>
+        <h1>{{ config.title }}</h1>
+    </div>
+    <div class="button-group">
+        <a href="/{{ entity }}/new/" class="button button-primary">Nuevo</a>
+        <a href="/" class="button button-secondary">Volver al panel</a>
+    </div>
+</section>
+
+<section class="card page-card">
+    <table class="table">
+        <thead>
+            <tr>
+                {% for _, title in config.columns %}
+                <th>{{ title }}</th>
+                {% endfor %}
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in rows %}
+            <tr>
+                {% for key, _ in config.columns %}
+                <td>{{ row[key] }}</td>
+                {% endfor %}
+                <td class="table-actions">
+                    <a class="link-button" href="/{{ entity }}/new/?edit={{ row[config.columns[0][0]] }}">Editar</a>
+                    <form method="post" action="/{{ entity }}/{{ row[config.columns[0][0]] }}/delete/" onsubmit="return confirm('¿Está seguro de eliminar este registro?');">
+                        <button type="submit" class="link-button link-danger">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="{{ config.columns | length + 1 }}" class="empty-state">No hay registros disponibles.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

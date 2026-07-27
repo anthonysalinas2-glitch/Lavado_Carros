@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-header">
+    <div>
+        <p class="eyebrow">{{ action }} {{ config.title }}</p>
+        <h1>{{ action }} {{ config.title }}</h1>
+    </div>
+    <a href="/{{ entity }}/" class="button button-secondary">Volver</a>
+</section>
+
+<section class="card page-card">
+    <form method="post" class="form-grid">
+        {% for field in config.form_fields %}
+        <div class="form-field">
+            <label>{{ field[1] }}</label>
+            {% if field[2] == 'textarea' %}
+            <textarea name="{{ field[0] }}"></textarea>
+            {% elif field[2] == 'select' %}
+            <select name="{{ field[0] }}">
+                {% for option in field[3] %}
+                <option value="{{ option[0] if option is iterable and option|length > 1 else option }}">{{ option[1] if option is iterable and option|length > 1 else option }}</option>
+                {% endfor %}
+            </select>
+            {% elif field[2] == 'checkbox' %}
+            <input type="checkbox" name="{{ field[0] }}" value="1" checked>
+            {% else %}
+            <input type="{{ field[2] }}" name="{{ field[0] }}" />
+            {% endif %}
+        </div>
+        {% endfor %}
+        <div class="form-actions">
+            <button type="submit" class="button button-primary">Guardar</button>
+            <a class="button button-secondary" href="/{{ entity }}/">Cancelar</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

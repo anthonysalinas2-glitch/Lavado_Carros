@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-header">
+    <div>
+        <p class="eyebrow">Factura</p>
+        <h1>{{ invoice.numero_factura }}</h1>
+        <p class="lead">Cliente: {{ invoice.cliente_nombre }} · Empleado: {{ invoice.empleado_nombre }}</p>
+    </div>
+    <a href="/facturas/" class="button button-secondary">Volver a facturas</a>
+</section>
+
+<section class="card page-card">
+    <div class="invoice-summary">
+        <div>
+            <strong>Fecha</strong>
+            <p>{{ invoice.fecha }}</p>
+        </div>
+        <div>
+            <strong>Método de pago</strong>
+            <p>{{ invoice.metodo_pago }}</p>
+        </div>
+        <div>
+            <strong>Estado</strong>
+            <p>{{ invoice.estado }}</p>
+        </div>
+    </div>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Servicio</th>
+                <th>Cantidad</th>
+                <th>Precio Unitario</th>
+                <th>Subtotal</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for detalle in detalles %}
+            <tr>
+                <td>{{ detalle.nombre_servicio }}</td>
+                <td>{{ detalle.cantidad }}</td>
+                <td>{{ detalle.precio_unitario }}</td>
+                <td>{{ detalle.subtotal }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="invoice-totals">
+        <div><strong>Subtotal</strong><span>{{ invoice.subtotal }}</span></div>
+        <div><strong>Impuesto</strong><span>{{ invoice.impuesto }}</span></div>
+        <div class="total"><strong>Total</strong><span>{{ invoice.total }}</span></div>
+    </div>
+</section>
+{% endblock %}

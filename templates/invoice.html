@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-header">
+    <div>
+        <p class="eyebrow">Crear factura</p>
+        <h1>Nueva factura</h1>
+        <p class="lead">Selecciona cliente, empleado y agrega servicios para generar la factura.</p>
+    </div>
+    <a href="/" class="button button-secondary">Volver</a>
+</section>
+
+<section class="card page-card">
+    <form method="post" class="form-grid">
+        <div class="form-field full-width">
+            <label>Cliente</label>
+            <select name="id_cliente">
+                {% for cliente in clientes %}
+                <option value="{{ cliente.id_cliente }}">{{ cliente.nombre }} {{ cliente.apellido }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-field full-width">
+            <label>Empleado</label>
+            <select name="id_empleado">
+                {% for empleado in empleados %}
+                <option value="{{ empleado.id_empleado }}">{{ empleado.nombre }} {{ empleado.apellido }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-field full-width">
+            <label>Método de pago</label>
+            <select name="metodo_pago">
+                <option value="Efectivo">Efectivo</option>
+                <option value="Tarjeta">Tarjeta</option>
+                <option value="Transferencia">Transferencia</option>
+            </select>
+        </div>
+        <div class="form-field full-width">
+            <label>Número de factura</label>
+            <input type="text" name="numero_factura" value="FAC-{{ now.strftime('%Y%m') }}-XXXX" readonly />
+        </div>
+        <div class="service-builder">
+            <div class="service-builder-header">
+                <p class="eyebrow">Servicios</p>
+                <button type="button" class="button button-secondary" onclick="addServiceRow()">Agregar servicio</button>
+            </div>
+            <div id="serviceRows">
+                <div class="service-row">
+                    <select name="service_id[]">
+                        <option value="">Seleccione un servicio</option>
+                        {% for servicio in servicios %}
+                        <option value="{{ servicio.id_servicio }}">{{ servicio.nombre_servicio }} - {{ servicio.precio }} </option>
+                        {% endfor %}
+                    </select>
+                    <input type="number" name="quantity[]" value="1" min="1" />
+                    <button type="button" class="button button-tertiary" onclick="removeServiceRow(this)">Quitar</button>
+                </div>
+            </div>
+        </div>
+        <div class="form-actions full-width">
+            <button type="submit" class="button button-primary">Guardar factura</button>
+        </div>
+    </form>
+</section>
+
+<script>
+function addServiceRow() {
+    const row = document.createElement('div');
+    row.className = 'service-row';
+    row.innerHTML = `
+        <select name="service_id[]">
+            <option value="">Seleccione un servicio</option>
+            {% for servicio in servicios %}
+            <option value="{{ servicio.id_servicio }}">{{ servicio.nombre_servicio }} - {{ servicio.precio }}</option>
+            {% endfor %}
+        </select>
+        <input type="number" name="quantity[]" value="1" min="1" />
+        <button type="button" class="button button-tertiary" onclick="removeServiceRow(this)">Quitar</button>
+    `;
+    document.getElementById('serviceRows').appendChild(row);
+}
+
+function removeServiceRow(button) {
+    button.closest('.service-row').remove();
+}
+</script>
+{% endblock %}

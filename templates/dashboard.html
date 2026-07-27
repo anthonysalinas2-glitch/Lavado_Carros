@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-header">
+    <div>
+        <p class="eyebrow">Bienvenido</p>
+        <h1>Panel de control</h1>
+        <p class="lead">Gestiona clientes, empleados, servicios, facturas y suministros desde una interfaz moderna y confiable.</p>
+    </div>
+    <a href="/facturas/new/" class="button button-primary">Crear factura</a>
+</section>
+
+<section class="grid cards-grid">
+    {% for label, value in stats.items() %}
+    <article class="card card-small">
+        <span class="card-label">{{ label }}</span>
+        <h2>{{ value }}</h2>
+    </article>
+    {% endfor %}
+</section>
+
+<section class="card page-card">
+    <div class="card-header">
+        <h2>Últimas facturas</h2>
+    </div>
+    {% if latest_facturas %}
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Número</th>
+                <th>Fecha</th>
+                <th>Cliente</th>
+                <th>Empleado</th>
+                <th>Total</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for factura in latest_facturas %}
+            <tr>
+                <td>{{ factura.numero_factura }}</td>
+                <td>{{ factura.fecha }}</td>
+                <td>{{ factura.cliente }}</td>
+                <td>{{ factura.empleado }}</td>
+                <td>{{ factura.total }}</td>
+                <td><a class="link-button" href="/facturas/{{ factura.id_factura }}/">Ver</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No hay facturas recientes.</p>
+    {% endif %}
+</section>
+{% endblock %}
